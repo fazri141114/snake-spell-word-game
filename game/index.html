@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snake Spell — eat the letters in order</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <header id="hud">
+    <div class="hud-block"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+    <div class="hud-block"><span class="hud-label">LEVEL</span><span id="hud-level" class="hud-value">1</span></div>
+    <div class="hud-block"><span class="hud-label">LIVES</span><span id="hud-lives" class="hud-value hearts">♥♥♥</span></div>
+    <div class="hud-block wide"><span class="hud-label">SPELL THIS WORD</span><span id="hud-word" class="hud-value word">_ _ _</span></div>
+    <div class="hud-block"><span class="hud-label">TIME</span><span id="hud-time" class="hud-value">60</span></div>
+  </header>
+  <div id="timebar"><div id="timefill"></div></div>
+  <div id="stage">
+    <canvas id="game" width="880" height="616" aria-label="Snake Spell: steer the snake to eat the letters of the target word in order"></canvas>
+    <div id="title-screen" class="overlay">
+      <h1>SNAKE <span>SPELL</span></h1>
+      <p class="tagline">Eat the letters in order — one wrong bite costs a life.</p>
+      <ol class="rules">
+        <li>Steer the snake with <b>arrow keys</b> or <b>WASD</b> (or the pad below).</li>
+        <li>Each round hides one word. Its letters are the <b class="amber">amber tiles</b>.</li>
+        <li>Eat them <b>in order</b>, left to right. The next letter <b>pulses</b> — follow it.</li>
+        <li><b class="red">Grey tiles are traps.</b> Eat one and you lose a life.</li>
+        <li>Spell the whole word before the timer runs out. 3 lives. Longer words, faster snake.</li>
+      </ol>
+      <div class="controls">
+        <span><b>←↑↓→ / WASD</b> steer</span><span><b>P</b> pause</span><span><b>R</b> restart</span><span><b>M</b> sound</span><span><b>Click</b> pad / buttons</span>
+      </div>
+      <p class="scoring">Letter <b>+10</b> &times; level &nbsp;·&nbsp; Word bonus <b>+25</b> per letter &nbsp;·&nbsp; Time left <b>+2</b>/sec &nbsp;·&nbsp; Streak <b>+5</b> per clean word</p>
+      <button id="btn-start" class="big-btn">▶&nbsp; START SPELLING</button>
+      <p class="demo">Try it: CAT &rarr; C, then A, then T. The snake grows with every letter it eats.</p>
+    </div>
+    <div id="over-screen" class="overlay hidden">
+      <h1>GAME <span>OVER</span></h1>
+      <p class="tagline">The snake ran out of lives.</p>
+      <div id="final-stats" class="stats"></div>
+      <button id="btn-again" class="big-btn">↻&nbsp; PLAY AGAIN</button>
+      <p class="demo">Press <b>R</b> to restart.</p>
+    </div>
+    <div id="toast" class="hidden"></div>
+  </div>
+  <div id="pad">
+    <div></div><button data-dir="up" aria-label="up">▲</button><div></div>
+    <button data-dir="left" aria-label="left">◀</button><button id="btn-pause" aria-label="pause">❚❚</button><button data-dir="right" aria-label="right">▶</button>
+    <div></div><button data-dir="down" aria-label="down">▼</button><div></div>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
